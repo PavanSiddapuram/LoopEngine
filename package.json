@@ -1,0 +1,14 @@
+{
+  "name": "loop-engine-js",
+  "version": "1.0.0",
+  "description": "JavaScript/Node.js terminal swarm orchestrator implementing Loop Engineering",
+  "main": "agent-swarm.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "dotenv": "^16.4.5"
+  }
+}

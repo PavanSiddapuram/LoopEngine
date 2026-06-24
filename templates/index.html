@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoopEngine | Autonomous Developer Loop Dashboard</title>
+    <!-- Google Fonts Outfit & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-area">
+                <div class="logo-icon">♾️</div>
+                <div>
+                    <h1>LoopEngine</h1>
+                    <p class="subtitle">Autonomous Parent-Child-Human Orchestration Framework</p>
+                </div>
+            </div>
+            <div class="state-indicator" id="global-state-badge">
+                <span class="pulse-dot"></span>
+                <span id="global-state-text">System Idle</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Layout -->
+        <div class="dashboard-grid">
+            <!-- Left Panel: Trigger & Console Logs -->
+            <div class="panel-left">
+                <!-- Task trigger Card -->
+                <div class="card glass">
+                    <h2>🚀 Launch New Task Loop</h2>
+                    <form id="task-form">
+                        <div class="form-group">
+                            <label for="task-input">Define task objective or issue ticket description:</label>
+                            <textarea id="task-input" rows="3" placeholder="e.g. Fix the broken fibonacci implementation in math_utils.py" required></textarea>
+                        </div>
+                        <button type="submit" id="submit-btn" class="btn-primary">
+                            <span>Execute Autonomous Loop</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Test Output Card -->
+                <div class="card glass scroll-card">
+                    <h2>🧪 Verification Test Outputs</h2>
+                    <pre class="terminal-log" id="test-output-box">_No tests executed yet._</pre>
+                </div>
+
+                <!-- System Logs Card -->
+                <div class="card glass scroll-card flex-grow">
+                    <h2>🪵 Console Logs</h2>
+                    <div class="console-box" id="console-logs-list">
+                        <!-- Logs dynamically populated -->
+                        <div class="log-row italic">System listening... Ready to launch.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Diff, Stepper & HITL actions -->
+            <div class="panel-right">
+                <!-- Stepper Progress Card -->
+                <div class="card glass">
+                    <h2>🔄 Execution Flow Progress</h2>
+                    <div class="stepper">
+                        <div class="step" id="step-parent">
+                            <div class="step-icon">🧠</div>
+                            <div class="step-label">Parent Architect</div>
+                            <div class="step-desc">Analyzing task & SKILL.md</div>
+                        </div>
+                        <div class="step" id="step-child">
+                            <div class="step-icon">🛠️</div>
+                            <div class="step-label">Child Maker</div>
+                            <div class="step-desc">Generating code modifications</div>
+                        </div>
+                        <div class="step" id="step-checker">
+                            <div class="step-icon">🧪</div>
+                            <div class="step-label">Checker Verification</div>
+                            <div class="step-desc">Running test suites</div>
+                        </div>
+                        <div class="step" id="step-hitl">
+                            <div class="step-icon">👤</div>
+                            <div class="step-label">Human Review</div>
+                            <div class="step-desc">Accept / Reject changes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Git Diff Card -->
+                <div class="card glass diff-card flex-grow">
+                    <div class="card-header">
+                        <h2>🔍 Code Changes (Unified Diff)</h2>
+                        <span class="badge" id="diff-file-badge">No changes</span>
+                    </div>
+                    <div class="diff-container">
+                        <pre class="diff-viewer" id="diff-viewer-box">_No modifications generated yet._</pre>
+                    </div>
+                </div>
+
+                <!-- Human In The Loop Actions Card -->
+                <div id="hitl-panel" class="card glass hitl-actions hidden">
+                    <div class="hitl-header">
+                        <span class="warning-icon">⚠️</span>
+                        <div>
+                            <h3>Human-in-the-Loop Gateway</h3>
+                            <p>Verify files and tests above. Decide whether to release to production.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="hitl-feedback-container">
+                        <label for="feedback-input">Rejection Feedback (if rejecting modifications):</label>
+                        <textarea id="feedback-input" rows="2" placeholder="e.g. Please add type annotations or correct the zero base case."></textarea>
+                    </div>
+
+                    <div class="hitl-buttons">
+                        <button id="reject-btn" class="btn-danger">
+                            <span>❌ Reject & Revise</span>
+                        </button>
+                        <button id="approve-btn" class="btn-success">
+                            <span>✅ Approve & Merge</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">State Updated</div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
